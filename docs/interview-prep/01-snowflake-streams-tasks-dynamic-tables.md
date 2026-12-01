@@ -210,7 +210,7 @@ Sự thật phũ phàng: provider `snowflake` quản lý **state** của task r�
 
 ## [2] CÂU NÓI MẪU "NHƯ NGƯỜI ĐÃ LÀM"
 
-"CDC của bọn tôi đi bằng Stream + Task chứ không phải Dynamic Table, và tôi phải bảo vệ quyết định đó 3 lần với Architect. Lý do: 50 bảng nguồn, trong đó 12 bảng cần soft-delete và SCD2 — Dynamic Table không giữ history được, mỗi refresh là recompute, nên SCD2 là no-go ngay từ đầu.
+"CDC của bọn tôi đi bằng Stream + Task chứ không phải Dynamic Table, và tôi phải bảo vệ quyết định đó 3 lần với Architect. Lý do: 50 bảng nguồn, trong đó **8 bảng dimension cần SCD2** (nằm trong 14 bảng CDC) — Dynamic Table không giữ history được, mỗi refresh là recompute, nên SCD2 là no-go ngay từ đầu.
 
 Ban đầu tôi làm ngây thơ: 1 task cho mỗi bảng, chạy 5 phút/lần, XS, auto_suspend 60 giây. Tôi tính ra 8 credits/ngày cho một task — nghe không sao. Nhưng 11 task lệch nhau trên cùng một warehouse thì warehouse gần như không bao giờ ngủ: run 40 giây + 60 giây chờ suspend = 100 giây, mà task cứ 5 phút lại đánh thức. Duty cycle vượt 30%, ba task là đủ giữ nó thức 24/7 — 24 credits/ngày, $2,160/tháng, cho một cái warehouse XS chỉ để merge vài chục nghìn dòng. Đó là một phần của cú cost spike $23k tôi kể ở chủ đề cost.
 
