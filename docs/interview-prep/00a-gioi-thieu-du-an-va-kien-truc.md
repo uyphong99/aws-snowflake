@@ -233,7 +233,7 @@ Giá phải trả: **+~80 giây latency** và **thêm 2 chỗ để debug lúc 2
 
 | Tầng | Database | Ai ghi | Nội dung | Time Travel | Warehouse |
 |---|---|---|---|---|---|
-| **Landing** | `RAW` | Snowpipe, Task | 1:1 với nguồn + `_loaded_at`, `_ingest_ts`, `_seq`. **Không** join, **không** business rule | 3 ngày; bảng lớn đặt `MAX_DATA_EXTENSION = 7` | Snowpipe serverless |
+| **Landing** | `RAW` | Snowpipe, COPY INTO replay | 1:1 với nguồn + `_loaded_at`, `_ingest_ts`, `_seq`. **Không** join, **không** business rule | 3 ngày; bảng lớn đặt `MAX_DATA_EXTENSION = 7` | Snowpipe serverless |
 | **Curated** | `CURATED` | Stream + Task (14 bảng CDC), dbt snapshot (8 bảng SCD2 + 30 snapshot `timestamp`) | Dedupe, typing, soft delete, SCD2 | 7 ngày | `TRANSFORM_XS` (task), `TRANSFORM_M` (snapshot) |
 | **Analytics** | `ANALYTICS` | dbt (`DBT_PROD`) | `stg_` (1:1 raw, chỉ rename/cast) → `int_` (join trung gian) → `fct_`/`dim_` (grain rõ) → `mart_` (đúng nhu cầu BI) | 1 ngày | `TRANSFORM_M`, DT dùng `TRANSFORM_M` |
 | **Ops** | `OPS` | Task monitor, CI script | `cost_daily`, `alert_queue`, `pii_columns`, `dbt_artifacts_manifest` | 7 ngày | `OPS_XS` |
