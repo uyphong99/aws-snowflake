@@ -1,0 +1,15 @@
+# Agent / IDE cache (do tooling sinh ra, không phải nội dung repo)
+.agent-cache/
+.vscode/
+.idea/
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Secrets — tuyệt đối không commit
+.env
+.env.*
+*.pem
+*.key
