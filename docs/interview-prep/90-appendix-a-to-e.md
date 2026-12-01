@@ -40,8 +40,8 @@
 
 **Situation:** Mochi có 50 bảng nguồn, 2 TB/ngày batch và ~5.000 events/giây streaming, nhưng batch chạy **4 giờ** — vượt SLA 07:00 của team Finance khoảng 90 phút mỗi ngày.
 **Task:** Tôi được giao thiết kế lại toàn bộ tầng ingestion + transform, mục tiêu dưới 1 giờ, không tăng chi phí.
-**Action:** Tôi bỏ hướng "full reload mỗi đêm". DMS `full-load-and-cdc` → S3 (partition `dt=/hour=`) → Glue convert Parquet → Snowpipe `AUTO_INGEST` → `raw`, rồi dbt incremental với `unique_key` là surrogate key và lookback 3 ngày theo `_loaded_at`. CDC trong warehouse dùng Stream + Task thay vì Dynamic Table vì 12 bảng cần soft-delete và SCD2. Orchestration đẩy lên MWAA một DAG duy nhất: DMS → Glue → dbt → publish, toàn bộ hạ tầng bằng Terraform.
-**Result:** 4 giờ → **25 phút** (−89%). Chi phí Snowflake $15k → $9,75k (−35%). Sáu tháng sau không có sự cố nghiêm trọng nào. Bài học lớn nhất: **thời gian batch phần lớn nằm ở việc đọc lại dữ liệu cũ**, không nằm ở compute — nên incremental + lookback đúng có ROI cao hơn mọi lần tăng warehouse size.
+**Action:** Tôi bỏ hướng "full reload mỗi đêm". DMS `full-load-and-cdc` → S3 (partition `dt=/hour=`) → Glue convert Parquet → Snowpipe `AUTO_INGEST` → `raw`, rồi dbt incremental với `unique_key` là surrogate key và lookback 3 ngày theo `_loaded_at`. CDC trong warehouse dùng Stream + Task thay vì Dynamic Table vì **8 bảng dimension cần SCD2** (trong 14 bảng CDC). Orchestration đẩy lên MWAA một DAG duy nhất: DMS → Glue → dbt → publish, toàn bộ hạ tầng bằng Terraform.
+**Result:** 4 giờ → **25 phút** (−89%). Chi phí Snowflake $15k → $9,75k (−35%). Sáu tháng cuối (trong 13 tháng dự án) không có sự cố **P1** nào (P1 = mất data hoặc sai số Finance). Bài học lớn nhất: **thời gian batch phần lớn nằm ở việc đọc lại dữ liệu cũ**, không nằm ở compute — nên incremental + lookback đúng có ROI cao hơn mọi lần tăng warehouse size.
 
 ---
 

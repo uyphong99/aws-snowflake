@@ -1,7 +1,7 @@
 # AWS + Snowflake — Mochi Data Platform Playbook
 
 Bộ tài liệu ôn phỏng vấn cho vị trí **Senior Data Engineer**, kể lại một dự án thật:
-**Mochi Data Platform** — 8 tháng (Sep 2023 → Apr 2024), 50 bảng nguồn, 2 TB/ngày batch,
+**Mochi Data Platform** — 13 tháng (Sep 2023 → Sep 2024), 50 bảng nguồn, 2 TB/ngày batch,
 ~5.000 events/giây streaming, Snowflake Enterprise + dbt Core + MWAA + Terraform + Alation.
 
 > Repo này là **public** — tài liệu cá nhân dùng để luyện kể. Tên công ty, tên người và số liệu

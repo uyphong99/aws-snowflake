@@ -1,6 +1,6 @@
 # MOCHI DATA PLATFORM — PLAYBOOK PHỎNG VẤN
 
-**Người kể:** Minh — Senior Data Engineer, 8 tháng dự án (Sep 2023 → Apr 2024).
+**Người kể:** Minh — Senior Data Engineer, 13 tháng dự án (Sep 2023 → Sep 2024).
 **Mục đích:** người phỏng vấn vị trí tương đương có thể kể lại chi tiết như chính mình đã làm.
 **Cách dùng:** mỗi file = 1 chủ đề, gồm đúng 7 phần — `[0]` **từ điển nhanh** (service & keyword của chủ đề, đọc trước) · `[1]` cơ chế thật · `[2]` câu nói mẫu · `[3]` 3 câu hỏi đào sâu · `[4]` sự cố thật · `[5]` 5 keyword · `[6]` work journal · `[7]` câu hỏi ngược.
 **Đọc trước tiên:** file **0 — [Giới thiệu dự án & kiến trúc](00a-gioi-thieu-du-an-va-kien-truc.md)**. Đó là bản kể "dự án này làm gì, data từ đâu, kiến trúc ra sao" + 12 câu hỏi general; 6 file sau chỉ là đào sâu từng mảng của bản đồ đó.
@@ -13,7 +13,7 @@
 - **Scale:** 50 bảng nguồn · 2 TB/ngày batch · ~5.000 events/giây streaming
 - **Team:** 1 Data Architect · 3 Data Engineer (Minh + 2) · 1 Analytics Engineer
 - **Snowflake:** 3 warehouse (XS dev, M batch, L heavy transform) · ~$15k/tháng
-- **Kết quả:** pipeline 4h → 25 phút · cost giảm 35% · 0 sự cố nghiêm trọng trong 6 tháng
+- **Kết quả:** pipeline 4h → 25 phút · cost giảm 35% · **0 sự cố P1** (P1 = mất data hoặc sai số Finance) trong 6 tháng cuối
 - **5 sự cố đã trải qua:** duplicate dbt 2 ngày · Kinesis hot shard mất 3h event · Snowflake cost spike $23k · Alation lineage thiếu metadata · Glue bookmark reprocess 3 ngày tốn $800
 - **Sự cố mở màn (kể trước 5 cái trên):** batch 4h trượt SLA Finance 90 phút/ngày suốt 6 tháng — xem [file 0](00a-gioi-thieu-du-an-va-kien-truc.md), phần `[4]`
 - **Đơn giá dùng xuyên suốt:** 1 credit = **$3** (Snowflake Enterprise on-demand). XS=1 · S=2 · M=4 · L=8 credit/giờ.
