@@ -3,7 +3,7 @@
 **Người kể:** Minh — Senior Data Engineer, 13 tháng dự án (Sep 2023 → Sep 2024).
 **Mục đích:** người phỏng vấn vị trí tương đương có thể kể lại chi tiết như chính mình đã làm.
 **Cách dùng:** mỗi file = 1 chủ đề, gồm đúng 7 phần — `[0]` **từ điển nhanh** (service & keyword của chủ đề, đọc trước) · `[1]` cơ chế thật · `[2]` câu nói mẫu · `[3]` 3 câu hỏi đào sâu · `[4]` sự cố thật · `[5]` 5 keyword · `[6]` work journal · `[7]` câu hỏi ngược.
-**Đọc trước tiên:** file **0 — [Giới thiệu dự án & kiến trúc](00a-gioi-thieu-du-an-va-kien-truc.md)**. Đó là bản kể "dự án này làm gì, data từ đâu, kiến trúc ra sao" + 12 câu hỏi general; 6 file sau chỉ là đào sâu từng mảng của bản đồ đó.
+**Đọc trước tiên:** file **[N] Kiến thức nền tảng AWS + Snowflake** → [00-kien-thuc-nen-tang-aws-snowflake.md](00-kien-thuc-nen-tang-aws-snowflake.md). File này dùng khung **4 phần** (Snowflake internals → AWS ingestion/streaming → tư duy hệ phân tán → bảng đối chiếu), **không** theo khung 7 phần, vì nó là file tra cứu **cơ chế + bẫy** chứ không phải file kể chuyện. Đọc xong thì sang file **0 — [Giới thiệu dự án & kiến trúc](00a-gioi-thieu-du-an-va-kien-truc.md)**, là bản kể "dự án này làm gì, data từ đâu, kiến trúc ra sao" + 12 câu hỏi general; 6 file sau chỉ là đào sâu từng mảng của bản đồ đó.
 
 ---
 
@@ -26,6 +26,7 @@ Nhân vật phụ (dùng khi kể cho tự nhiên): **Anand** — Data Architect
 
 | # | File | Chủ đề | Trạng thái |
 |---|---|---|---|
+| **N** | [00-kien-thuc-nen-tang-aws-snowflake.md](00-kien-thuc-nen-tang-aws-snowflake.md) | **Kiến thức nền tảng AWS + Snowflake — cơ chế vận hành & bẫy thực tế** (4 phần: Snowflake internals · AWS ingestion/streaming/orchestration · tư duy hệ phân tán · bảng đối chiếu) | ✅ đủ 4 phần |
 | **0** | [00a-gioi-thieu-du-an-va-kien-truc.md](00a-gioi-thieu-du-an-va-kien-truc.md) | **Giới thiệu dự án + kiến trúc tổng + 12 câu hỏi general** | ✅ đủ 7 phần |
 | 1 | [01-snowflake-streams-tasks-dynamic-tables.md](01-snowflake-streams-tasks-dynamic-tables.md) | Snowflake Streams + Tasks + Dynamic Tables cho CDC | ✅ đủ 7 phần |
 | 2 | [02-dbt-incremental-data-quality-cicd.md](02-dbt-incremental-data-quality-cicd.md) | dbt Incremental + Data Quality + CI/CD | ✅ đủ 7 phần |
